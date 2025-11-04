@@ -1,22 +1,14 @@
 import { Body, Plane, Vec3, World } from "cannon-es";
 import MaterialManager from "./materials";
-import type { Model } from "../models";
-
-interface Block {
-  mesh: Model;
-  body: Body;
-}
+import Block from "../../lib/block";
 
 export default class GamePhysics {
   world: World = new World({
     gravity: new Vec3(0, -9.82, 0),
   });
   materialManager: MaterialManager = new MaterialManager();
-  constructor() {
-    this.initPhysics();
-  }
 
-  private initPhysics(): void {
+  init(): void {
     // create a ground for blocks to rest upon
     const ground: Body = new Body({
       shape: new Plane(),
@@ -25,5 +17,11 @@ export default class GamePhysics {
     this.world.addBody(ground);
 
     this.materialManager.addMaterialsToWorld(this.world);
+  }
+  addBlock(block: Block): void {
+    this.world.addBody(block.body);
+  }
+  step(): void {
+    this.world.fixedStep();
   }
 }

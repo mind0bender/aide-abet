@@ -46,12 +46,12 @@ export default class ModelManager {
   }
   loadAllModels(): Promise<PromiseSettledResult<Model>[]> {
     const modelPathMap: { [k in ModelName]: string } = {
-      dirt: "/public/assets/models/dirt.glb",
-      water: "/public/assets/models/water.glb",
-      portal: "/public/assets/models/portal.glb",
-      railing: "/public/assets/models/railing.glb",
-      stair: "/public/assets/models/stair.glb",
-      stone: "/public/assets/models/stone.glb",
+      dirt: "/assets/models/dirt.glb",
+      water: "/assets/models/water.glb",
+      portal: "/assets/models/portal.glb",
+      railing: "/assets/models/railing.glb",
+      stair: "/assets/models/stair.glb",
+      stone: "/assets/models/stone.glb",
     };
     return Promise.allSettled(
       modelNames.map((modelName: ModelName): Promise<Model> => {

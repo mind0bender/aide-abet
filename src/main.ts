@@ -1,4 +1,5 @@
 import ModelManager, { type Model } from "./helpers/models";
+import Game from "./lib/game";
 import "./style.css";
 
 const modelManager = new ModelManager();
@@ -14,6 +15,10 @@ try {
     throw new Error(`Failed to load model at ${rejectedModel.reason}`);
   });
   // models are be loaded
+  const game: Game = new Game();
+  game.init();
+  console.log(game);
+  game.run();
 } catch (e: unknown) {
   console.error(e);
 }

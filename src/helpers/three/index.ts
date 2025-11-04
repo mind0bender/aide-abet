@@ -8,6 +8,8 @@ import {
   WebGLRenderer,
 } from "three";
 import { OrbitControls } from "three/examples/jsm/Addons.js";
+import type Block from "../../lib/block";
+import type Game from "../../lib/game";
 
 export default class GameScene {
   scene: Scene = new Scene();
@@ -22,9 +24,12 @@ export default class GameScene {
     this.camera,
     this.renderer.domElement
   );
-  constructor() {
+  game: Game;
+  constructor(game: Game) {
+    this.game = game;
+  }
+  init(): void {
     this.initThree();
-
     this.initLights();
   }
   private initThree(): void {
@@ -40,5 +45,15 @@ export default class GameScene {
     keyLight.position.set(5, 5, 3);
     this.scene.add(sunLight);
     this.scene.add(keyLight);
+  }
+  addBlock(block: Block): void {
+    this.scene.add(block.mesh);
+  }
+  render(): void {
+    this.controls.update();
+    for (const block of this.game.getBlocks()) {
+      block.updateMeshToBody();
+    }
+    this.renderer.render(this.scene, this.camera);
   }
 }
