@@ -1,0 +1,44 @@
+import {
+  AmbientLight,
+  Color,
+  DirectionalLight,
+  PerspectiveCamera,
+  Scene,
+  Vector3,
+  WebGLRenderer,
+} from "three";
+import { OrbitControls } from "three/examples/jsm/Addons.js";
+
+export default class GameScene {
+  scene: Scene = new Scene();
+  camera: PerspectiveCamera = new PerspectiveCamera(
+    75,
+    innerWidth / innerHeight,
+    0.1,
+    1000
+  );
+  renderer: WebGLRenderer = new WebGLRenderer({});
+  controls: OrbitControls = new OrbitControls(
+    this.camera,
+    this.renderer.domElement
+  );
+  constructor() {
+    this.initThree();
+
+    this.initLights();
+  }
+  private initThree(): void {
+    this.scene.background = new Color(0x87ceeb);
+    this.camera.position.set(3, 4, 2);
+    this.camera.lookAt(new Vector3(0, 2, 0));
+    this.renderer.setSize(innerWidth, innerHeight);
+    document.body.appendChild(this.renderer.domElement);
+  }
+  private initLights(): void {
+    const sunLight: AmbientLight = new AmbientLight(0xffffff, 1);
+    const keyLight: DirectionalLight = new DirectionalLight(0xffffff, 2);
+    keyLight.position.set(5, 5, 3);
+    this.scene.add(sunLight);
+    this.scene.add(keyLight);
+  }
+}
