@@ -6,8 +6,6 @@ export default class GamePhysics {
   world: World = new World({
     gravity: new Vec3(0, -9.82, 0),
   });
-  materialManager: MaterialManager = new MaterialManager();
-
   init(): void {
     // create a ground for blocks to rest upon
     const ground: Body = new Body({
@@ -16,7 +14,7 @@ export default class GamePhysics {
     ground.quaternion.setFromEuler(-Math.PI / 2, 0, 0);
     this.world.addBody(ground);
 
-    this.materialManager.addMaterialsToWorld(this.world);
+    MaterialManager.addMaterialsToWorld(this.world);
   }
   addBlock(block: Block): void {
     this.world.addBody(block.body);

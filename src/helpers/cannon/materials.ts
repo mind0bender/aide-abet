@@ -9,27 +9,30 @@ export type MaterialRegistry = {
 };
 
 export default class MaterialManager {
-  private materials: MaterialRegistry = {
+  private static materials: MaterialRegistry = {
     block: new Material("block"),
     player: new Material("player"),
   };
-  private contactMaterial: ContactMaterial = new ContactMaterial(
-    this.getMaterial("block"),
-    this.getMaterial("player"),
+  private static contactMaterial: ContactMaterial = new ContactMaterial(
+    MaterialManager.getMaterial("block"),
+    MaterialManager.getMaterial("player"),
     {
-      friction: 0.0025,
+      // friction: 0.0025,
+      friction: 1,
+      restitution: 0.15,
     }
   );
-  getMaterial(name: MaterialName): Material {
-    if (!this.materials[name]) throw new Error(`Material is not yet created`);
-    return this.materials[name];
+  static getMaterial(name: MaterialName): Material {
+    if (!MaterialManager.materials[name])
+      throw new Error(`Material is not yet created`);
+    return MaterialManager.materials[name];
   }
-  getContactMaterial(): ContactMaterial {
-    if (!this.contactMaterial)
+  static getContactMaterial(): ContactMaterial {
+    if (!MaterialManager.contactMaterial)
       throw new Error(`Contact material is not yet created`);
-    return this.contactMaterial;
+    return MaterialManager.contactMaterial;
   }
-  addMaterialsToWorld(world: World): void {
-    world.addContactMaterial(this.contactMaterial);
+  static addMaterialsToWorld(world: World): void {
+    world.addContactMaterial(MaterialManager.contactMaterial);
   }
 }

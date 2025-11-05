@@ -21,7 +21,7 @@ type ModelRegistry = {
 };
 
 export default class ModelManager {
-  private models: ModelRegistry = {
+  private static models: ModelRegistry = {
     dirt: null,
     water: null,
     portal: null,
@@ -44,7 +44,7 @@ export default class ModelManager {
       }
     );
   }
-  loadAllModels(): Promise<PromiseSettledResult<Model>[]> {
+  static loadAllModels(): Promise<PromiseSettledResult<Model>[]> {
     const modelPathMap: { [k in ModelName]: string } = {
       dirt: "/assets/models/dirt.glb",
       water: "/assets/models/water.glb",
@@ -57,15 +57,15 @@ export default class ModelManager {
       modelNames.map((modelName: ModelName): Promise<Model> => {
         return ModelManager.loadModel(modelPathMap[modelName]).then(
           (model: Model): Model => {
-            this.models[modelName] = model;
+            ModelManager.models[modelName] = model;
             return model;
           }
         );
       })
     );
   }
-  getModel(name: ModelName): Model {
-    if (!this.models[name]) throw new Error(`Model is not yet loaded.`);
-    return this.models[name];
+  static getModel(name: ModelName): Model {
+    if (!ModelManager.models[name]) throw new Error(`Model is not yet loaded.`);
+    return ModelManager.models[name];
   }
 }

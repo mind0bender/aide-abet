@@ -27,6 +27,13 @@ export default class GameScene {
   game: Game;
   constructor(game: Game) {
     this.game = game;
+
+    window.addEventListener("resize", this.handleResize.bind(this));
+  }
+  private handleResize(): void {
+    this.camera.aspect = innerWidth / innerHeight;
+    this.camera.updateProjectionMatrix();
+    this.renderer.setSize(innerWidth, innerHeight);
   }
   init(): void {
     this.initThree();
@@ -50,7 +57,6 @@ export default class GameScene {
     this.scene.add(block.mesh);
   }
   render(): void {
-    this.controls.update();
     for (const block of this.game.getBlocks()) {
       block.updateMeshToBody();
     }
