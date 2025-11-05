@@ -36,6 +36,6 @@ export default class Block {
   }
   updateMeshToBody(): void {
     this.mesh.position.copy(this.body.position);
-    // this.mesh.quaternion.copy(this.body.quaternion);
+    this.mesh.quaternion.copy(this.body.quaternion);
   }
 }

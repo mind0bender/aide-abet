@@ -32,11 +32,11 @@ try {
   });
 
   game.spawnPlayer({
-    mass: 2,
+    mass: 4,
     material: MaterialManager.getMaterial("player"),
-    model: ModelManager.getModel("stone"),
+    model: ModelManager.getModel("lambu"),
     position: new Vec3(0, 2, 0),
-    halfExtents: new Vec3(0.4, 0.4, 0.4),
+    halfExtents: new Vec3(0.4, 0.8, 0.4),
   });
 
   game.start();

@@ -1,4 +1,4 @@
-import type { Vec3 } from "cannon-es";
+import { Vec3 } from "cannon-es";
 import Block from "./block";
 
 export default class Player {
@@ -11,6 +11,28 @@ export default class Player {
   }
   applyImpulse(impulse: Vec3): void {
     this.block.body.applyImpulse(impulse);
+  }
+  makeStill(): void {
+    this.block.body.velocity.vmul(new Vec3(0, 0, 0), this.block.body.velocity);
+  }
+  lookAt(dir: Vec3): void {
+    if (dir.x === 1) {
+      this.block.body.quaternion.setFromAxisAngle(new Vec3(0, 1, 0), 0);
+    } else if (dir.x === -1) {
+      this.block.body.quaternion.setFromAxisAngle(new Vec3(0, 1, 0), Math.PI);
+    } else if (dir.z === 1) {
+      this.block.body.quaternion.setFromAxisAngle(
+        new Vec3(0, 1, 0),
+        -Math.PI / 2
+      );
+    } else if (dir.z === -1) {
+      this.block.body.quaternion.setFromAxisAngle(
+        new Vec3(0, 1, 0),
+        Math.PI / 2
+      );
+    } else {
+      console.error("Invalid directionto look at");
+    }
   }
   isOnGround(): boolean {
     // either on ground or the jump peak

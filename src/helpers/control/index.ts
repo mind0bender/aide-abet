@@ -16,23 +16,30 @@ export default class GameController {
   hasKeyPressed(key: string): boolean {
     return this.keysPressed.has(key);
   }
-  control(player: Player): void {
+  control(player: Player, moveFactor: number = 40): void {
+    const jumping: boolean = this.keysPressed.has(" ");
     if (!player.isOnGround()) return;
-    console.log("can move");
+    const impulse: Vec3 = new Vec3(0, 0, 0);
     if (this.keysPressed.has("ArrowUp")) {
-      player.applyImpulse(new Vec3(-10, 5, 0));
+      player.lookAt(new Vec3(-1, 0, 0));
+      impulse.x -= moveFactor;
+      impulse.y += 5;
+    } else if (this.keysPressed.has("ArrowDown")) {
+      player.lookAt(new Vec3(1, 0, 0));
+      impulse.x += moveFactor;
+      impulse.y += 5;
+    } else if (this.keysPressed.has("ArrowRight")) {
+      player.lookAt(new Vec3(0, 0, -1));
+      impulse.z -= moveFactor;
+      impulse.y += 5;
+    } else if (this.keysPressed.has("ArrowLeft")) {
+      player.lookAt(new Vec3(0, 0, 1));
+      impulse.z += moveFactor;
+      impulse.y += 5;
     }
-    if (this.keysPressed.has("ArrowDown")) {
-      player.applyImpulse(new Vec3(10, 5, 0));
+    if (jumping) {
+      impulse.y = 20;
     }
-    if (this.keysPressed.has("ArrowRight")) {
-      player.applyImpulse(new Vec3(0, 5, -10));
-    }
-    if (this.keysPressed.has("ArrowLeft")) {
-      player.applyImpulse(new Vec3(0, 5, 10));
-    }
-    if (this.keysPressed.has(" ")) {
-      player.applyImpulse(new Vec3(0, 10, 0));
-    }
+    player.applyImpulse(impulse);
   }
 }
