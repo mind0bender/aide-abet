@@ -19,7 +19,7 @@ export default class MaterialManager {
     {
       // friction: 0.0025,
       friction: 1,
-      restitution: 0.15,
+      restitution: 0.001,
     }
   );
   static getMaterial(name: MaterialName): Material {

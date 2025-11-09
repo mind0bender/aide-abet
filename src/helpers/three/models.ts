@@ -11,11 +11,12 @@ const modelNames = [
   "stone",
   "stair",
   "railing",
-  "portal",
+  "finish",
   "lambu",
+  "chotu",
 ] as const;
 
-type ModelName = (typeof modelNames)[number];
+export type ModelName = (typeof modelNames)[number];
 
 export type Model = Group<Object3DEventMap>;
 
@@ -24,18 +25,20 @@ type ModelRegistry = {
 };
 
 export default class ModelManager {
-  private static models: ModelRegistry = {
+  static models: ModelRegistry = {
     dirtTop: null,
     dirt: null,
     grass: null,
     water: null,
-    portal: null,
+    finish: null,
     railing: null,
     stair: null,
     stone: null,
     lambu: null,
+    chotu: null,
   };
-  static loadModel(path: string): Promise<Model> {
+  private static loaded: boolean = false;
+  private static loadModel(path: string): Promise<Model> {
     return new Promise<Model>(
       (
         resolve: (value: Model) => void,
@@ -50,31 +53,54 @@ export default class ModelManager {
       }
     );
   }
-  static loadAllModels(): Promise<PromiseSettledResult<Model>[]> {
+  static async loadAllModels(): Promise<ModelRegistry> {
+    if (this.loaded) return Promise.resolve(this.models);
     const modelPathMap: { [k in ModelName]: string } = {
       dirtTop: "/assets/models/dirtTop.glb",
       dirt: "/assets/models/dirt.glb",
       grass: "/assets/models/grass.glb",
       water: "/assets/models/water.glb",
-      portal: "/assets/models/portal.glb",
+      finish: "/assets/models/finish.glb",
       railing: "/assets/models/railing.glb",
       stair: "/assets/models/stair.glb",
       stone: "/assets/models/stone.glb",
       lambu: "/assets/models/lambu.glb",
+      chotu: "/assets/models/chotu.glb",
     };
-    return Promise.allSettled(
-      modelNames.map((modelName: ModelName): Promise<Model> => {
-        return ModelManager.loadModel(modelPathMap[modelName]).then(
-          (model: Model): Model => {
-            ModelManager.models[modelName] = model;
-            return model;
-          }
-        );
-      })
-    );
+    const loadPromise: Promise<PromiseSettledResult<Model>[]> =
+      Promise.allSettled(
+        modelNames.map((modelName: ModelName): Promise<Model> => {
+          return ModelManager.loadModel(modelPathMap[modelName]).then(
+            (model: Model): Model => {
+              ModelManager.models[modelName] = model;
+              return model;
+            }
+          );
+        })
+      );
+    loadPromise.then((): void => {
+      this.loaded = true;
+    });
+    const loadingResults: PromiseSettledResult<Model>[] = await loadPromise;
+    const rejectedModels: PromiseRejectedResult[] = loadingResults.filter(
+      (loadingResult: PromiseSettledResult<Model>): boolean =>
+        loadingResult.status === "rejected"
+    ) as PromiseRejectedResult[];
+    rejectedModels.forEach((rejectedModel: PromiseRejectedResult): never => {
+      throw new Error(`Failed to load model at ${rejectedModel.reason}`);
+    });
+
+    return Promise.resolve(this.models);
   }
   static getModel(name: ModelName): Model {
-    if (!ModelManager.models[name]) throw new Error(`Model is not yet loaded.`);
+    if (!ModelManager.models[name]) {
+      if (name in ModelManager.models) {
+        throw new Error(`Model is not yet loaded.`);
+      }
+      throw new Error(`Unknown model requested.
+model: ${name}`);
+    }
+
     return ModelManager.models[name];
   }
 }

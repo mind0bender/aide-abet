@@ -28,6 +28,8 @@ export default class GameScene {
   constructor(game: Game) {
     this.game = game;
 
+    // this.controls.
+
     window.addEventListener("resize", this.handleResize.bind(this));
   }
   private handleResize(): void {
@@ -41,8 +43,8 @@ export default class GameScene {
   }
   private initThree(): void {
     this.scene.background = new Color(0x87ceeb);
-    this.camera.position.set(3, 4, 2);
-    this.camera.lookAt(new Vector3(0, 2, 0));
+    this.camera.position.set(8, 8, 8);
+    this.camera.lookAt(new Vector3(0, 4, 0));
     this.renderer.setSize(innerWidth, innerHeight);
     document.body.appendChild(this.renderer.domElement);
   }

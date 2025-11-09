@@ -12,10 +12,7 @@ export default class Player {
   applyImpulse(impulse: Vec3): void {
     this.block.body.applyImpulse(impulse);
   }
-  makeStill(): void {
-    this.block.body.velocity.vmul(new Vec3(0, 0, 0), this.block.body.velocity);
-  }
-  lookAt(dir: Vec3): void {
+  setDirection(dir: Vec3): void {
     if (dir.x === 1) {
       this.block.body.quaternion.setFromAxisAngle(new Vec3(0, 1, 0), 0);
     } else if (dir.x === -1) {
@@ -33,6 +30,11 @@ export default class Player {
     } else {
       console.error("Invalid directionto look at");
     }
+  }
+  snap(): void {
+    this.block.body.position.x = Math.round(this.block.body.position.x);
+    // this.block.body.position.y = Math.round(this.block.body.position.y);
+    this.block.body.position.z = Math.round(this.block.body.position.z);
   }
   isOnGround(): boolean {
     // either on ground or the jump peak
